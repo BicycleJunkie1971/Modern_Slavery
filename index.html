@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gig Delivery Trap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter+Display:wght@400;600;800&family=TASA+Orbiter+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dd-red: #EB1700;
+  --dd-red-deep: #B81000;
+  --dd-red-dark: #5C0800;
+  --dd-ink: #191919;
+  --dd-charcoal: #2D2D2D;
+  --dd-paper: #FFFFFF;
+  --dd-bone: #F5F2EE;
+  --dd-grey: #767676;
+  --dd-line: #E5E5E5;
+  --dd-warn: #FFB800;
+  --dd-money: #00854A;
+  --display: 'TASA Orbiter Display', 'Times New Roman', serif;
+  --body: 'TASA Orbiter Text', 'Helvetica Neue', sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--dd-paper);
+  color: var(--dd-ink);
+  line-height: 1.55;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* === STICKY HEADER === */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--dd-paper);
+  border-bottom: 1px solid var(--dd-line);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.nav-brand .strike { text-decoration: line-through; text-decoration-thickness: 3px; color: var(--dd-grey); }
+.nav-brand .red { color: var(--dd-red); }
+.nav-brand .arrow { color: var(--dd-ink); margin: 0 6px; font-size: 18px; }
+.nav-brand .trap { color: var(--dd-ink); }
+.nav-cta {
+  background: var(--dd-ink);
+  color: var(--dd-paper);
+  border: none;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+.nav-cta:hover { background: var(--dd-red); }
+
+/* === HERO === */
+.hero {
+  background: var(--dd-red);
+  color: var(--dd-paper);
+  padding: 80px 32px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  background: rgba(0,0,0,0.25);
+  padding: 8px 14px;
+  border-radius: 4px;
+  margin-bottom: 32px;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+  max-width: 1100px;
+}
+.hero h1 .underline {
+  text-decoration: underline;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 8px;
+}
+.hero-sub {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 780px;
+  margin-bottom: 48px;
+  opacity: 0.95;
+}
+.hero-meta {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 28px;
+}
+.hero-meta strong { font-weight: 700; display: block; margin-bottom: 4px; opacity: 0.7; }
+
+/* === FAKE FILTER BAR (mimics DD category nav) === */
+.filter-bar {
+  background: var(--dd-paper);
+  border-bottom: 1px solid var(--dd-line);
+  padding: 18px 32px;
+  position: sticky;
+  top: 65px;
+  z-index: 90;
+  overflow-x: auto;
+}
+.filter-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+.filter-pill {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--dd-line);
+  border-radius: 999px;
+  background: var(--dd-paper);
+  cursor: pointer;
+  color: var(--dd-ink);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.filter-pill:hover { border-color: var(--dd-ink); background: var(--dd-bone); }
+.filter-pill.active { background: var(--dd-ink); color: var(--dd-paper); border-color: var(--dd-ink); }
+
+/* === SECTIONS === */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 88px 32px;
+  border-bottom: 1px solid var(--dd-line);
+}
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dd-red);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--dd-red);
+}
+.section h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+  max-width: 950px;
+}
+.section h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 48px 0 18px;
+  max-width: 850px;
+}
+.section h4 {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+.section p {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  max-width: 780px;
+  color: var(--dd-charcoal);
+}
+.section p strong { color: var(--dd-ink); font-weight: 700; }
+.lead {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 28px) !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: var(--dd-ink) !important;
+  max-width: 900px !important;
+  margin-bottom: 36px !important;
+}
+
+/* === EXEC SUMMARY CALLOUT === */
+.exec-summary {
+  background: var(--dd-bone);
+  border-left: 6px solid var(--dd-red);
+  padding: 44px 48px;
+  margin: 0 0 24px;
+}
+.exec-summary p { max-width: none; }
+.exec-summary .standalone {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--dd-red);
+  margin: 28px 0;
+  letter-spacing: -0.02em;
+}
+
+/* === STAT CARDS (mimic restaurant cards) === */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 36px 0;
+}
+.stat-card {
+  background: var(--dd-paper);
+  border: 1px solid var(--dd-line);
+  border-radius: 14px;
+  padding: 26px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.stat-card:hover {
+  border-color: var(--dd-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+.stat-card .badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--dd-red);
+  color: var(--dd-paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+.stat-card .source {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dd-grey);
+  margin-bottom: 10px;
+}
+.stat-card .number {
+  font-family: var(--display);
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--dd-red);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+.stat-card .label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dd-charcoal);
+  line-height: 1.4;
+}
+
+/* === RECEIPT (the survival math) === */
+.receipt-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin: 36px 0;
+}
+@media (max-width: 880px) { .receipt-wrap { grid-template-columns: 1fr; } }
+.receipt {
+  background: var(--dd-paper);
+  border: 1px solid var(--dd-ink);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  box-shadow: 0 18px 42px rgba(0,0,0,0.12);
+  position: relative;
+}
+.receipt::before, .receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    radial-gradient(circle at 7px 0, transparent 7px, var(--dd-paper) 7.5px),
+    radial-gradient(circle at 7px 0, transparent 7px, var(--dd-paper) 7.5px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+.receipt::before { top: -1px; background-position: 0 -7px; }
+.receipt::after { bottom: -1px; background-position: 0 7px; transform: scaleY(-1); }
+.receipt-header {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--dd-grey);
+}
+.receipt-header .brand {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dd-red);
+  margin-bottom: 4px;
+}
+.receipt-header .sub {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dd-grey);
+}
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--dd-line);
+  gap: 18px;
+}
+.receipt-row .desc { color: var(--dd-charcoal); }
+.receipt-row .val { font-weight: 700; white-space: nowrap; }
+.receipt-row.gain .val { color: var(--dd-money); }
+.receipt-row.cost .val { color: var(--dd-red); }
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  margin-top: 8px;
+  border-top: 2px solid var(--dd-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.receipt-total .val { color: var(--dd-red); }
+.receipt-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--dd-grey);
+  font-size: 11px;
+  color: var(--dd-grey);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* === BIG BLOCK QUOTES / CALLOUTS === */
+.callout {
+  background: var(--dd-ink);
+  color: var(--dd-paper);
+  padding: 48px 44px;
+  border-radius: 12px;
+  margin: 40px 0;
+  position: relative;
+}
+.callout .mark {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  font-family: var(--display);
+  font-size: 84px;
+  font-weight: 800;
+  color: var(--dd-red);
+  line-height: 0.8;
+}
+.callout-body {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.3;
+  padding-left: 56px;
+  letter-spacing: -0.01em;
+}
+.callout-attr {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--dd-red);
+  margin-top: 22px;
+  padding-left: 56px;
+}
+
+/* === INSURANCE TRAP / NUMBERED LIST === */
+.numbered-list { margin: 28px 0; max-width: 880px; }
+.numbered-list .item {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--dd-line);
+  align-items: start;
+}
+.numbered-list .item .num {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--dd-red);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.numbered-list .item .body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dd-charcoal);
+  padding-top: 6px;
+}
+.numbered-list .item .body strong { color: var(--dd-ink); }
+
+/* === EVIDENCE TABLE (settlements) === */
+.evidence {
+  background: var(--dd-bone);
+  border-radius: 14px;
+  padding: 36px 40px;
+  margin: 36px 0;
+}
+.evidence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--dd-ink);
+}
+.evidence-head h4 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+.evidence-head .stamp {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dd-red);
+  border: 1.5px solid var(--dd-red);
+  padding: 5px 10px;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  font-weight: 700;
+}
+.evidence-item {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.evidence-item:last-child { border-bottom: none; }
+.evidence-item .meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dd-grey);
+  margin-bottom: 6px;
+}
+.evidence-item .title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.evidence-item .body { font-size: 15px; color: var(--dd-charcoal); }
+
+/* === THE TURN: dark closing section === */
+.turn {
+  background: var(--dd-ink);
+  color: var(--dd-paper);
+  padding: 100px 32px;
+  position: relative;
+}
+.turn-inner {
+  max-width: 880px;
+  margin: 0 auto;
+}
+.turn .section-eyebrow { color: var(--dd-red); }
+.turn .section-eyebrow::before { background: var(--dd-red); }
+.turn h2 {
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 78px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 32px;
+  color: var(--dd-paper);
+}
+.turn h2 .red { color: var(--dd-red); }
+.turn p {
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.86);
+  margin-bottom: 22px;
+  max-width: none;
+}
+.turn p strong { color: var(--dd-paper); font-weight: 700; }
+.turn .standalone {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--dd-paper);
+  margin: 36px 0;
+  letter-spacing: -0.02em;
+}
+.turn .standalone.red { color: var(--dd-red); }
+.turn h3 {
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  margin: 48px 0 16px;
+  color: var(--dd-paper);
+  letter-spacing: -0.015em;
+}
+
+/* === FINAL CTA === */
+.walk-cta {
+  background: var(--dd-red);
+  padding: 80px 32px;
+  text-align: center;
+}
+.walk-cta h2 {
+  font-family: var(--display);
+  font-size: clamp(80px, 16vw, 220px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: var(--dd-paper);
+  margin-bottom: 32px;
+}
+.walk-cta p {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 500;
+  color: var(--dd-paper);
+  max-width: 720px;
+  margin: 0 auto 14px;
+  line-height: 1.35;
+}
+
+/* === SOURCES === */
+.sources {
+  background: var(--dd-bone);
+  padding: 64px 32px;
+}
+.sources-inner { max-width: 1200px; margin: 0 auto; }
+.sources h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 28px;
+  letter-spacing: -0.02em;
+}
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+.source-item {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  background: var(--dd-paper);
+  border-radius: 6px;
+  border-left: 3px solid var(--dd-red);
+}
+.source-item a {
+  color: var(--dd-red);
+  text-decoration: none;
+  word-break: break-all;
+}
+.source-item a:hover { text-decoration: underline; }
+.source-item .pub {
+  color: var(--dd-ink);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--body);
+  font-size: 14px;
+}
+
+/* === FOOTER === */
+.footer {
+  background: var(--dd-paper);
+  padding: 40px 32px;
+  border-top: 1px solid var(--dd-line);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--dd-grey);
+}
+
+/* === ENTRY ANIMATIONS === */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-tag { animation: riseIn 0.6s 0.05s both; }
+.hero h1 { animation: riseIn 0.7s 0.15s both; }
+.hero-sub { animation: riseIn 0.7s 0.3s both; }
+.hero-meta { animation: riseIn 0.7s 0.45s both; }
+
+@media (max-width: 720px) {
+  .section { padding: 56px 22px; }
+  .hero { padding: 56px 22px 72px; }
+  .exec-summary { padding: 28px 24px; }
+  .callout { padding: 36px 24px; }
+  .callout .mark { font-size: 56px; }
+  .callout-body { padding-left: 0; padding-top: 36px; }
+  .callout-attr { padding-left: 0; }
+  .receipt { padding: 24px 20px; }
+  .evidence { padding: 24px 22px; }
+  .turn { padding: 64px 22px; }
+  .walk-cta { padding: 56px 22px; }
+  .nav { padding: 12px 18px; }
+  .nav-brand { font-size: 20px; }
+  .filter-bar { top: 60px; padding: 14px 18px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="strike">Dash</span><span class="red">Trap</span>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('plea').scrollIntoView({behavior:'smooth'})">Read the plea →</button>
+</nav>
+
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <a href="#summary" class="filter-pill active">Executive Summary</a>
+    <a href="#numbers" class="filter-pill">The Numbers</a>
+    <a href="#insurance" class="filter-pill">Insurance Trap</a>
+    <a href="#surveillance" class="filter-pill">Vehicle Surveillance</a>
+    <a href="#theft" class="filter-pill">Wage Theft</a>
+    <a href="#deactivation" class="filter-pill">Algorithmic Firing</a>
+    <a href="#externalized" class="filter-pill">Externalized Costs</a>
+    <a href="#math" class="filter-pill">The Math</a>
+    <a href="#plea" class="filter-pill">Direct Plea</a>
+    <a href="#sources" class="filter-pill">Sources</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Compiled May 2026 · Documented Case</span>
+    <h1>The Gig Delivery <span class="underline">Trap</span>.</h1>
+    <p class="hero-sub">A documented case against DoorDash and personal-vehicle gig work, with a direct plea to the drivers still in it.</p>
+    <div class="hero-meta">
+      <div><strong>Subject</strong>DoorDash · Uber Eats · Grubhub · Instacart</div>
+      <div><strong>Evidence base</strong>State AGs · IRS · Berkeley · EPI · NBER · HRW · FTC</div>
+      <div><strong>Net wage finding</strong>$5.49/hr after expenses (Denver-Boulder)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<section class="section" id="summary">
+  <div class="section-eyebrow">Executive Summary</div>
+  <h2>The business model depends on a single mathematical lie.</h2>
+
+  <div class="exec-summary">
+    <p>DoorDash, Uber Eats, Grubhub, Instacart, and the rest of the personal-vehicle gig delivery industry have constructed a business model that depends on a single mathematical lie: that the cash a driver receives from the app is the same as the wage that driver actually earns.</p>
+
+    <div class="standalone">It is not.</div>
+
+    <p>When the IRS's own published cost of vehicle operation, the gap in personal auto insurance, the self-employment tax burden, the absence of workers' comp, unemployment, sick leave, and health benefits, and the unpaid waiting time between orders are all subtracted from gross app earnings, the surviving figure for the median DoorDash driver is below the federal minimum wage. In several major metros it falls below half of the local minimum wage. In Denver-Boulder, a peer-reviewed Colorado study put it at <strong>$5.49 per hour</strong>.</p>
+
+    <p>The platforms know this. The independent researchers know this. State attorneys general have proven wage theft in court and collected multi-million-dollar settlements. Human Rights Watch has classified the industry's algorithmic management practices as a human rights concern. The IRS publishes a per-mile cost figure that, when applied honestly, shows that a substantial fraction of low-paying orders cost the driver money to complete.</p>
+
+    <p>The remaining piece, the one each driver has to settle for themselves, is the decision to stop participating.</p>
+
+    <p>This report lays out the published evidence. The closing section is a direct plea to the people still driving.</p>
+  </div>
+</section>
+
+<!-- ============ PART 1: THE NUMBERS ============ -->
+<section class="section" id="numbers">
+  <div class="section-eyebrow">Part 1 · The Numbers</div>
+  <h2>The headline numbers are a lie.</h2>
+
+  <h3>What DoorDash and Gridwise report</h3>
+  <p>Gridwise, the largest gig-driver data aggregator, reports the median 2026 DoorDash gross earning at roughly <strong>$12 to $15 per hour</strong>, with the top quartile pulling $13.49 or more and the top decile crossing $15.63. These are gross figures, before vehicle expenses and self-employment tax.</p>
+  <p>DoorDash's own promotional material and Glassdoor's voluntary submissions push higher figures, in the $20 to $25 per hour range. These come from active-time-only reporting, do not deduct vehicle cost, and rely on self-selected samples skewed to drivers who have not yet quit.</p>
+
+  <h3>What independent researchers find after deducting expenses</h3>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="badge">Peer-reviewed</div>
+      <div class="source">CU Boulder MedLab · The Guardian</div>
+      <div class="number">$5.49</div>
+      <div class="label">Average wage per hour for Denver-Boulder drivers after expenses. Denver minimum wage at the time: $15.87.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">2024</div>
+      <div class="source">Berkeley Labor Center · 5 metros</div>
+      <div class="number">$9.87</div>
+      <div class="label">Median net hourly earnings outside California, including tips. Engaged time only, not actual hours given.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">2018</div>
+      <div class="source">Economic Policy Institute</div>
+      <div class="number">$9.21</div>
+      <div class="label">W-2-equivalent wage for Uber drivers after fees, vehicle expenses, and the self-employment tax penalty.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">National 2022</div>
+      <div class="source">EPI national gig survey</div>
+      <div class="number">29%</div>
+      <div class="label">Earned less than the state minimum wage that would apply under W-2 classification. 14% below federal floor.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">National 2022</div>
+      <div class="source">EPI national gig survey</div>
+      <div class="number">19%</div>
+      <div class="label">Went hungry because they could not afford to eat. 30% used SNAP in the prior month, twice the comparable rate.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">NBER · Mar 2026</div>
+      <div class="source">Seattle minimum pay floor study</div>
+      <div class="number">2.3×</div>
+      <div class="label">Average base pay per task when Seattle imposed a floor: $5.37 → $12.52. Measurement of how far below livable the baseline was.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">2020 survey</div>
+      <div class="source">Industry / advocacy</div>
+      <div class="number">20%</div>
+      <div class="label">Of gig drivers were losing money to drive given their other expenses. 45% could not handle a $400 emergency without borrowing.</div>
+    </div>
+    <div class="stat-card">
+      <div class="badge">2026 official</div>
+      <div class="source">Internal Revenue Service</div>
+      <div class="number">72.5¢</div>
+      <div class="label">IRS-published cost per mile of vehicle operation. Fuel, depreciation, insurance, maintenance, repairs, tires, registration.</div>
+    </div>
+  </div>
+
+  <h3>The IRS does the math the platforms refuse to do</h3>
+  <p>The IRS sets the 2026 standard business mileage rate at 72.5 cents per mile. This number is not a tax dodge or an inflated estimate. It is calculated annually by an independent contractor (Motus) using a national pool of actual vehicle operating data. It reflects fuel, depreciation, insurance, maintenance, repairs, tires, registration, and the full fixed-and-variable cost of keeping a vehicle on the road.</p>
+  <p>Of that 72.5 cents, the IRS allocates 35 cents to <strong>depreciation alone</strong>, the wear-out of the asset itself.</p>
+
+  <div class="callout">
+    <div class="mark">$</div>
+    <div class="callout-body">A typical DoorDash delivery is around three to five miles of paid distance plus unpaid positioning and return. If a driver puts down ten total miles to earn a $7 order, the IRS-published cost of those miles is $7.25. The driver has done forty-five minutes of work to lose a quarter, then owes self-employment tax on whatever paper profit the bookkeeping shows.</div>
+    <div class="callout-attr">IRS 2026 standard mileage rate, applied honestly</div>
+  </div>
+
+  <p>A full-time DoorDash year of 30,000 to 45,000 miles produces an IRS deduction of $21,750 to $32,625. That deduction is not a bonus. It is the federal government's published estimate of what those miles actually cost the driver in fuel, depreciation, and operating expense, recouped against income tax. The deduction does not put cash back in the driver's hand. <strong>The vehicle still wore out by exactly that much.</strong></p>
+</section>
+
+<!-- ============ PART 2: INSURANCE TRAP ============ -->
+<section class="section" id="insurance">
+  <div class="section-eyebrow">Part 2 · The Insurance Trap</div>
+  <h2>This is the part the platforms work hardest to obscure.</h2>
+
+  <h3>The livery exclusion</h3>
+  <p>Every standard personal auto policy contains a livery exclusion. It voids coverage when the vehicle is used to carry people or property for a fee. The moment a driver taps "accept" on a DoorDash order, that exclusion fires.</p>
+  <p>Per a 2026 LegalClarity analysis, the gap is real and financially devastating. The personal insurer can deny the claim, cancel the policy, and decline to renew. The driver then carries a non-renewal mark that follows them across insurers and raises their rate for years.</p>
+  <p>Approximately <strong>90 percent</strong> of DoorDash drivers operate without commercial coverage or a rideshare endorsement, per industry reporting. The vast majority are one accident away from a catastrophic uncovered loss.</p>
+
+  <h3>What DoorDash actually provides</h3>
+  <p>DoorDash advertises a $1 million liability policy. The fine print:</p>
+
+  <div class="numbered-list">
+    <div class="item">
+      <div class="num">01</div>
+      <div class="body">It is <strong>excess coverage</strong>. The driver must first file with their personal insurer and be denied. The denial itself is the trigger for DoorDash coverage to engage. The driver must produce a denial letter.</div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="body">It only covers <strong>third-party damages</strong>. It pays for what the driver did to someone else's car or body. It pays zero for the driver's own vehicle, the driver's own injuries beyond a narrow occupational accident policy, or lost income.</div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="body">It only applies during "Delivery Service" period, meaning food is in the car. The "Delivery Available" period, when the driver is logged in and waiting, is uncovered in most states. <strong>The driver hit at a red light while waiting for an order has no DoorDash coverage and a personal policy that just voided.</strong></div>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="body">The denial requirement creates an adversarial loop. To access DoorDash's policy, the driver must first burn their personal coverage on a denied claim, which the insurer then uses as grounds to non-renew.</div>
+    </div>
+  </div>
+
+  <p>A rideshare or delivery endorsement, where available, runs $15 to $50 per month additional, which most low-earning drivers cannot absorb. Full commercial auto insurance runs $100 to $300 more per month, which is impossible at these earnings.</p>
+</section>
+
+<!-- ============ SURVEILLANCE ============ -->
+<section class="section" id="surveillance">
+  <div class="section-eyebrow">Part 2.3 · Vehicle Surveillance</div>
+  <h2>The vehicle itself is now an informant.</h2>
+
+  <p>Since roughly 2018, and at near-universal saturation in model years 2020 and newer, virtually every passenger vehicle sold in the United States has shipped with an embedded telematics module in constant cellular communication with the manufacturer. OnStar (GM), FordPass, Toyota Connected Services, Hyundai Bluelink, Kia Connect, Honda Link, Stellantis Uconnect, and the equivalent systems at every other major automaker generate a continuous stream of behavioral data: hard braking events, sharp acceleration, cornering force, speed, geolocation, time of day, route, and trip duration. For a DoorDash driver, this is a near-perfect surveillance record of every order taken, the long-distance no-tip runs included.</p>
+
+  <p><strong>The data does not stay with the manufacturer.</strong></p>
+
+  <p>A March 2024 New York Times investigation, followed by enforcement action from the Federal Trade Commission, established that the automakers were packaging this data and selling it to two specialized insurance industry data brokers, LexisNexis Risk Solutions and Verisk Analytics. Those brokers in turn sold individualized driving-behavior reports to insurance carriers, who used the reports to raise premiums, decline applications, and non-renew existing policies. <strong>In the GM case alone, as many as eight million drivers had data routed through this pipeline.</strong></p>
+
+  <div class="callout">
+    <div class="mark">"</div>
+    <div class="callout-body">The named plaintiff in the leading class action, Romeo Chicco, was rejected by seven consecutive insurers after his 2021 Cadillac XT6 generated a LexisNexis driver-behavior report containing 258 individual recorded "driving events," including sharp accelerations, hard braking, and speed flags. He had not knowingly consented to any of it.</div>
+    <div class="callout-attr">Chicco v. GM / LexisNexis · ArentFox Schiff coverage, May 2024</div>
+  </div>
+
+  <p>The FTC reached a proposed settlement with GM and OnStar in January 2025; GM paid $12.75 million in a follow-on settlement in 2026; the Texas Attorney General has separately sued Allstate's data subsidiary Arity, naming Toyota, Lexus, Mazda, Chrysler, Dodge, Fiat, Jeep, Maserati, and Ram as data sources in that pipeline.</p>
+
+  <p>For a gig delivery driver, the implications compound the insurance trap already described:</p>
+
+  <div class="numbered-list">
+    <div class="item">
+      <div class="num">01</div>
+      <div class="body">The behavioral signature of delivery work is exactly the signature insurers price as high-risk. <strong>Hard braking at apartment complexes. Sharp acceleration to make the next pickup window. Late-night driving. Frequent short trips with cold-engine starts. Repeated stops at restaurant addresses.</strong> The algorithm cannot tell the difference between aggressive driving and delivery driving, and would have no reason to, since both correlate with higher claims frequency.</div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="body">The data is sold regardless of whether the driver has opted into a telematics insurance program. Progressive Snapshot and State Farm Drive Safe &amp; Save are voluntary discount programs the driver knows about. <strong>The OnStar-to-LexisNexis-to-Geico pipeline is not.</strong> Many of the affected drivers had no idea their car was reporting on them, and could not have, because the disclosures were buried in app terms-of-service flows or activated by "dark patterns" at the dealership.</div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="body">The mark stays attached to the driver, not the vehicle, for up to <strong>seven years</strong> on a LexisNexis profile. A driver who sells the car and quits delivery still carries the report. Future insurers see it. The premium increase persists.</div>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="body">The driver who is then denied coverage, or non-renewed after a delivery accident, attempts to shop for replacement coverage and finds that the LexisNexis file precedes them at every carrier. The combination of a non-renewal plus a telematics-derived high-risk score is, for many drivers, <strong>the end of personal vehicle ownership at any affordable rate.</strong></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="mark">⚠</div>
+    <div class="callout-body">The structural picture: the driver's own car, financed in the driver's name, insured at personal-policy rates, is acting as a continuous evidence-gathering device against the driver. The data is being sold to brokers who sell it to insurers who use it to raise the driver's rates or deny coverage entirely. The platform does not pay for any of it. The platform did not even have to set it up. The automaker built the surveillance, the broker built the market, the insurer built the pricing model, and the gig platform reaps the entire benefit of the labor while the driver absorbs every cost across the chain.</div>
+    <div class="callout-attr">The compound trap</div>
+  </div>
+
+  <p>A driver who started delivering in 2020 in a brand-new car may now, five years in, be functionally <strong>uninsurable in the personal market</strong> because of telemetry their own car generated while they were working. There is no analog for this in W-2 employment. A pizza delivery driver employed by Domino's is covered by Domino's commercial fleet policy. A DoorDash driver in a personally-titled 2021 vehicle is the policy, the surveillance subject, and the financial loser, all at once.</p>
+
+  <h3>The structural result</h3>
+  <p>The driver is paying full commercial cost of vehicle operation, generating commercial-grade revenue for the platform, but is uninsured at commercial standards and is being surveilled by the vehicle itself. The platform externalizes the insurance risk onto the driver and the driver's family. The automaker externalizes the data-collection cost onto the driver while monetizing the data stream. The broker takes a margin. The insurer raises the rate. <strong>When the accident happens, both parties involved can be financially destroyed, with the platform legally insulated and the data file still active on the driver's name for seven years.</strong></p>
+</section>
+
+<!-- ============ PART 3: WAGE THEFT ============ -->
+<section class="section" id="theft">
+  <div class="section-eyebrow">Part 3 · Wage Theft</div>
+  <h2>This is not allegation. This is settled fact in two jurisdictions.</h2>
+
+  <div class="evidence">
+    <div class="evidence-head">
+      <h4>State enforcement actions on the record</h4>
+      <div class="stamp">SETTLED</div>
+    </div>
+    <div class="evidence-item">
+      <div class="meta">Washington, D.C. · 2019-2020 · $2.5 million</div>
+      <div class="title">D.C. Attorney General v. DoorDash</div>
+      <div class="body">Sued under the Consumer Protection Procedures Act, alleging the company misrepresented to customers that tips would go to the workers. From 2017 to 2019, customer tips were instead used to subsidize DoorDash's guaranteed base pay obligation. The platform pocketed the difference. DoorDash paid $2.5 million in settlement, including $1.5 million in restitution to drivers.</div>
+    </div>
+    <div class="evidence-item">
+      <div class="meta">New York State · February 2025 · $16.75 million</div>
+      <div class="title">NY AG Letitia James v. DoorDash</div>
+      <div class="body">Same model. Between May 2017 and September 2019, DoorDash used customer tips to offset, not supplement, the guaranteed base pay it had promised drivers. The customer-facing message read "Dashers will always receive 100 percent of the tip." The tip was technically delivered, on paper, by being routed first to cover the wage DoorDash had already promised. <strong>The base pay obligation was eliminated by the customer's generosity.</strong> Sixty-three thousand New York drivers became eligible for restitution.</div>
+    </div>
+  </div>
+
+  <h3>Pattern, not incident</h3>
+  <p>These were two state AG enforcement actions, in jurisdictions with active labor enforcement bureaus. The model operated nationally during the same period. <strong>Drivers in the other forty-eight states received no restitution.</strong> The pay model was changed in 2019, but the underlying business approach, of treating algorithmic wage opacity as a feature, continues. The Tech Policy Press analysis published January 2026 identifies algorithmic wage determination, surveillance-based behavior scoring, gamified bonus structures, and algorithmic deactivation as ongoing extraction mechanisms with no resolution.</p>
+</section>
+
+<!-- ============ PART 4: ALGORITHMIC TERMINATION ============ -->
+<section class="section" id="deactivation">
+  <div class="section-eyebrow">Part 4 · Algorithmic Termination</div>
+  <h2>Fired by software, with no human review, no appeal that matters.</h2>
+
+  <p>Human Rights Watch published "The Gig Trap: Algorithmic, Wage and Labor Exploitation in Platform Work in the US" in May 2025, covering Amazon Flex, DoorDash, Favor, Instacart, Lyft, Shipt, and Uber. HRW's central finding: <strong>these platforms use algorithmic systems to extract labor while evading the legal obligations that would attach to employment.</strong></p>
+
+  <div class="callout">
+    <div class="mark">✕</div>
+    <div class="callout-body">Deactivation is the apex of the leverage. A driver who has spent two years building rating, completion rate, and tenure can be terminated by an automated decision based on a customer complaint or a pattern flag, with no human review, no opportunity to face the accuser, and no meaningful appeal. The appeal, when it exists, is to the same opacity that produced the decision.</div>
+    <div class="callout-attr">Human Rights Watch · May 2025</div>
+  </div>
+
+  <p>University of Washington research cited by Cornell ILR found that drivers of color were reactivated at higher rates than their peers after deactivation, which the researchers read as evidence that the original deactivations were producing discriminatory outcomes, whether by customer-rating channels or by algorithmic proxy.</p>
+
+  <p>New York City has proposed just-cause protections (Int. 276 and Int. 1332) modeled on the city's 2021 fast-food workers' law. <strong>As of this writing, no national framework exists.</strong> The driver remains terminable on no notice, by software, with their income gone the same day.</p>
+
+  <p>For a worker carrying car-loan debt, fuel costs, and the lingering insurance non-renewal from an earlier accident, this leverage is total. The platform sets the terms, the platform changes the terms, and the platform terminates without explanation. <strong>The driver bears every risk.</strong></p>
+</section>
+
+<!-- ============ PART 5: EXTERNALIZED COSTS ============ -->
+<section class="section" id="externalized">
+  <div class="section-eyebrow">Part 5 · The Externalized Costs</div>
+  <h2>What an employer pays. What the platform doesn't.</h2>
+
+  <p>A W-2 employee's labor cost to an employer includes, by federal and state law:</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="source">Federal mandate</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Employer half of FICA</div>
+      <div class="label" style="margin-top:8px;">7.65% Social Security and Medicare. <strong>The DoorDash driver pays both halves: 15.3%.</strong></div>
+    </div>
+    <div class="stat-card">
+      <div class="source">State mandate</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Unemployment insurance tax</div>
+      <div class="label" style="margin-top:8px;">No unemployment coverage if deactivated. Income disappears the same day.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">State mandate</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Workers' compensation</div>
+      <div class="label" style="margin-top:8px;">None, beyond a narrow occupational accident policy during active delivery.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">State / municipal mandate</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Paid sick leave</div>
+      <div class="label" style="margin-top:8px;">None. Driver carries the cost of every sick day directly.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">Federal / state mandate</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Rest break time</div>
+      <div class="label" style="margin-top:8px;">None paid. Waiting time between orders is unpaid by design.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">State mandate (varies)</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Disability insurance</div>
+      <div class="label" style="margin-top:8px;">No employer contributions. No coverage.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">ACA framework</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">Employer health coverage</div>
+      <div class="label" style="margin-top:8px;">None. Driver carries individual market premium or is uninsured.</div>
+    </div>
+    <div class="stat-card">
+      <div class="source">Operational</div>
+      <div class="label" style="font-size:16px;font-weight:600;color:var(--dd-ink);">HR, benefits admin, compliance</div>
+      <div class="label" style="margin-top:8px;">Fixed overhead the platform avoids by classifying the worker as a vendor.</div>
+    </div>
+  </div>
+
+  <p>The Berkeley Labor Center quantified the value of the mandated benefits package the driver does not receive. The result: <strong>a properly costed delivery hour, if treated as employment, would carry several dollars per hour of additional employer cost that the platform retains as margin.</strong></p>
+
+  <div class="callout">
+    <div class="mark">=</div>
+    <div class="callout-body">DoorDash is profitable because it pays no benefits. The drivers are insolvent because they pay all the costs.</div>
+    <div class="callout-attr">The whole business in one sentence</div>
+  </div>
+</section>
+
+<!-- ============ PART 6: THE MATH ============ -->
+<section class="section" id="math">
+  <div class="section-eyebrow">Part 6 · The Survival Math, Worked Honestly</div>
+  <h2>A representative full-time week, on paper.</h2>
+
+  <p>Mid-range figures. Forty engaged hours. Eight hundred business miles. IRS 2026 standard rate.</p>
+
+  <div class="receipt-wrap">
+    <div class="receipt">
+      <div class="receipt-header">
+        <div class="brand">DASHER</div>
+        <div class="sub">Weekly · 40 hrs engaged</div>
+      </div>
+      <div class="receipt-row gain">
+        <span class="desc">Gross app earnings (40h × $12)</span>
+        <span class="val">+$480.00</span>
+      </div>
+      <div class="receipt-row">
+        <span class="desc">Business miles driven</span>
+        <span class="val">800 mi</span>
+      </div>
+      <div class="receipt-row cost">
+        <span class="desc">IRS-published cost (800 × 72.5¢)</span>
+        <span class="val">-$580.00</span>
+      </div>
+      <div class="receipt-row">
+        <span class="desc">Self-employment tax on net</span>
+        <span class="val">N/A</span>
+      </div>
+      <div class="receipt-row cost">
+        <span class="desc">Health insurance (no employer)</span>
+        <span class="val">$300-700/mo</span>
+      </div>
+      <div class="receipt-row cost">
+        <span class="desc">Insurance gap exposure</span>
+        <span class="val">CATASTROPHIC</span>
+      </div>
+      <div class="receipt-row cost">
+        <span class="desc">Unpaid waiting time</span>
+        <span class="val">UNCOUNTED</span>
+      </div>
+      <div class="receipt-total">
+        <span>WEEKLY NET</span>
+        <span class="val">-$100.00</span>
+      </div>
+      <div class="receipt-note">
+        Paper loss after IRS-published vehicle cost. The cash deposit hides this because the deduction is taken at tax time, not at the fuel pump.
+      </div>
+    </div>
+
+    <div>
+      <h4 style="margin-top:0;">The accounting collapses when the vehicle dies.</h4>
+      <p>The driver in this scenario has worked forty hours, taken on commercial risk, run depreciation against an asset that will need replacement, and finished the week at a paper loss. The cash deposit hides this because the IRS deduction is taken at tax time, not at fuel-pump time.</p>
+      <p>A replacement vehicle, financed at subprime rates because the driver's credit has eroded from working for cash flow rather than profit, locks in another five years of payments against the same broken math.</p>
+      <div class="exec-summary" style="padding:24px 28px;margin-top:20px;">
+        <p style="margin:0;"><strong>This is the trap.</strong> The cash flow looks survivable until the asset wears out, the insurance gap fires, the algorithm deactivates, or the body fails. Then it collapses all at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 7: THE PLEA ============ -->
+<section class="turn" id="plea">
+  <div class="turn-inner">
+    <div class="section-eyebrow">Part 7 · A Direct Plea</div>
+    <h2>To the driver <span class="red">reading this</span>.</h2>
+
+    <p>If you are still driving for DoorDash or any of the others, I am writing this to you specifically.</p>
+
+    <p>You already know something is wrong. You have known it for a while. The cash that comes in does not match the work you put out, and you have spent enough nights doing the arithmetic in your head between orders to feel the shape of it, even if you have not written it down.</p>
+
+    <div class="standalone">Here is the shape.</div>
+
+    <p><strong>You are not making minimum wage.</strong> You are running the depreciation of your car against the gross of your earnings, and the math is not closing. The IRS knows it. Their published cost-per-mile is the federal government's own number for what your driving costs you. When you compare that number to your gross app earnings divided by your miles, you are watching yourself work for free, and sometimes for less than free.</p>
+
+    <p><strong>You are uninsured, in a real sense, every hour you are on the app.</strong> The $1 million liability the platform advertises will not pay until your personal insurer has denied your claim, which they will, and at the moment they deny it they will also non-renew you, which means your next policy will be a substandard policy at a punitive rate, if you can get one at all. You are one accident from being unable to legally drive.</p>
+
+    <p><strong>If your car is a 2020 or newer model, the car itself has been reporting on you the whole time.</strong> Every hard brake, every late-night run, every sharp acceleration is being logged by the telematics module the manufacturer installed, then sold to data brokers like LexisNexis and Verisk, then sold to insurance companies. Eight million GM drivers were caught up in just one pipeline. The FTC has settled with GM, the Texas AG has sued Allstate's data broker subsidiary, and a class action plaintiff found 258 driving events on his personal LexisNexis report he never knew existed. The behavior pattern that delivery work produces, frequent stops, hard braking at apartments, fast lane changes to make pickup windows, looks exactly like the pattern insurers price as high-risk, and the file follows you for up to seven years. <strong>The car you are driving for them is the same car being used to make you uninsurable.</strong></p>
+
+    <p><strong>You have no recourse if you are deactivated.</strong> The platform can terminate your income today, with no warning, no human reviewer, and no explanation that you can challenge. There is no unemployment for you on the back side. The flexibility the company sells you is real only until the algorithm decides otherwise, at which point the flexibility is theirs and the consequences are yours.</p>
+
+    <p><strong>You are paying the employer half of your own payroll tax.</strong> You are paying your own health insurance, or you are uninsured. You are paying your own workers' comp, which is to say, you have none. The thing the platform calls a "1099" is the legal mechanism by which it has externalized every cost of employment onto your back while keeping the revenue.</p>
+
+    <div class="standalone red">You are not lazy if you stop. You are not weak. You are not failing.</div>
+
+    <p>The math is the math. It was rigged before you got there. The settlements the New York and D.C. attorneys general won against DoorDash are evidence on the record that the company has, in plain English, stolen wages from drivers. Human Rights Watch has named the industry as a human rights problem. The Economic Policy Institute has documented that something close to a third of gig workers are below their state's minimum wage. Twenty percent of drivers were losing money to drive even before the inflation of the last few years. <strong>You are not imagining what you feel.</strong></p>
+
+    <p>There is no version of this that gets better by working harder. Acceptance rate manipulation, top dasher status, peak pay, none of it closes the gap between gross app earnings and the real cost of the work. Drivers who cherry-pick orders do somewhat better than drivers who take everything, but the ceiling is still set by a model designed to keep you below it.</p>
+
+    <h3>If you are doing this because you have no other option</h3>
+
+    <p>That is a real situation and it deserves a real answer, not a slogan. The answer is not more hours behind the wheel. The answer is anything that returns one of three things to you: <strong>a wage rather than a fee, your time outside the app, or an asset that does not depreciate while you sleep.</strong></p>
+
+    <p>That can be a W-2 job at minimum wage, which after employer-side benefits and the absence of vehicle depreciation will pay you more than full-time DoorDash, in real dollars, almost everywhere. It can be skilled trades training through a union apprenticeship, where you are paid to learn. It can be temp-to-perm warehouse work, which is brutal but at least pays its own overhead. It can be a part-time job that meets your minimum need plus enough rest to plan a next move.</p>
+
+    <p>It can be applying for the benefits you have already paid into and have been told you are not eligible for. SNAP. Medicaid. Disability if you qualify. Unemployment if you were misclassified. <strong>These are not handouts. They are the social insurance system the platforms have specifically constructed their model to avoid contributing to, with money you and people like you have already paid in.</strong></p>
+
+    <p>The flexibility the app sells you is the same flexibility you have walking out of any low-wage job in America. The app did not invent it. The app just used it to make you feel like leaving was the same as quitting on yourself. It is not.</p>
+
+    <div class="standalone">The car you are driving is the most valuable asset most working people own. The platform is consuming it on a schedule designed to keep you running long enough to wear it out, then walking once it dies, then watching you come back with a financed replacement.</div>
+
+    <p><strong>That is the engine of the business. Your asset is the fuel.</strong></p>
+
+    <div class="standalone red">Stop being the fuel.</div>
+
+    <h3>If you can stop today, stop today.</h3>
+
+    <p>If you cannot stop today, set the date you stop. Pick one. Write it on something you will see. Use the time between now and then to apply for everything else, to file every complaint that is owed, to claim every settlement payment you are eligible for, to document every mile and every accident report and every deactivation appeal that has ever been answered by silence.</p>
+
+    <p>Then walk.</p>
+
+    <p>The work you do after you walk will be hard. Most work is. The difference is that the hours you spend on it will be hours that pay you, not hours that subsidize someone else's billion-dollar valuation with the metal of your own car.</p>
+
+    <p>You are worth more than the algorithm has been pricing you at. <strong>Everyone running these numbers, in the academic studies, in the AG offices, in the human rights reports, has come to the same conclusion. You are not failing the gig. The gig was the failure. It was designed that way.</strong></p>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="walk-cta">
+  <h2>Walk.</h2>
+  <p>The work you do after you walk will be hard. Most work is.</p>
+  <p>The difference is that the hours you spend on it will be hours that pay you.</p>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="sources" id="sources">
+  <div class="sources-inner">
+    <h2>Sources</h2>
+    <div class="sources-grid">
+      <div class="source-item">
+        <span class="pub">Gridwise · 2026</span>
+        How Much Do DoorDash Drivers Make in 2026? Aggregated data from 115,771 tracked drivers.
+        <br><a href="https://gridwise.io/blog/how-much-do-doordash-drivers-make" target="_blank" rel="noopener">gridwise.io/blog/how-much-do-doordash-drivers-make</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">CU Boulder MedLab</span>
+        New Study Reveals Conditions among Colorado Rideshare Drivers. $5.49/hr after expenses, Denver-Boulder.
+        <br><a href="https://www.colorado.edu/lab/medlab/2022/11/29/new-study-reveals-conditions-among-colorado-rideshare-drivers" target="_blank" rel="noopener">colorado.edu/lab/medlab</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Berkeley Labor Center · 2024</span>
+        Gig Passenger and Delivery Driver Pay in Five Metro Areas.
+        <br><a href="https://laborcenter.berkeley.edu/wp-content/uploads/2024/05/Gig-Passenger-and-Delivery-Driver-Pay-in-Five-Metro-Areas.pdf" target="_blank" rel="noopener">laborcenter.berkeley.edu</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Economic Policy Institute · 2018</span>
+        Uber and the Labor Market, Lawrence Mishel. $9.21/hr W-2 equivalent.
+        <br><a href="https://www.epi.org/publication/uber-and-the-labor-market-uber-drivers-compensation-wages-and-the-scale-of-uber-and-the-gig-economy/" target="_blank" rel="noopener">epi.org/publication/uber-and-the-labor-market</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Economic Policy Institute · 2022</span>
+        National Survey of Gig Workers Shows Poor Working Conditions and Low Pay.
+        <br><a href="https://www.epi.org/press/national-survey-of-gig-workers-shows-poor-working-conditions-and-low-pay/" target="_blank" rel="noopener">epi.org/press/national-survey-of-gig-workers</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Human Rights Watch · May 2025</span>
+        The Gig Trap: Algorithmic, Wage and Labor Exploitation in Platform Work in the US.
+        <br><a href="https://www.hrw.org/report/2025/05/12/the-gig-trap/algorithmic-wage-and-labor-exploitation-in-platform-work-in-the-us" target="_blank" rel="noopener">hrw.org/report/2025/05/12/the-gig-trap</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">NBER · March 2026</span>
+        Impact of Minimum Pay Rules on Gig Delivery Drivers. Seattle base pay doubled with floor.
+        <br><a href="https://www.nber.org/digest/202603/impact-minimum-pay-rules-gig-delivery-drivers" target="_blank" rel="noopener">nber.org/digest/202603</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">NY AG · February 2025</span>
+        AG James Secures $16.75 Million from DoorDash for Cheating Delivery Workers Out of Tips.
+        <br><a href="https://ag.ny.gov/press-release/2025/attorney-general-james-secures-1675-million-doordash-cheating-delivery-workers" target="_blank" rel="noopener">ag.ny.gov · 16.75 million settlement</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">D.C. AG · 2020</span>
+        DoorDash tip diversion, $2.5 million settlement.
+        <br><a href="https://www.mselaborlaw.com/news/doordash-pay-25-million-tip-theft-lawsuit/" target="_blank" rel="noopener">mselaborlaw.com · DC settlement</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">IRS · December 29, 2025</span>
+        IRS Sets 2026 Business Standard Mileage Rate at 72.5 Cents Per Mile. IR-2025-128.
+        <br><a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents" target="_blank" rel="noopener">irs.gov/newsroom/IR-2025-128</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">LegalClarity · April 2026</span>
+        What Insurance Companies Cover Delivery Drivers? Livery exclusion analysis.
+        <br><a href="https://legalclarity.org/what-insurance-companies-cover-delivery-drivers/" target="_blank" rel="noopener">legalclarity.org/delivery-drivers</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Insureon · December 2025</span>
+        DoorDash Driver Insurance: Auto Insurance &amp; More. Coverage gap and denial requirements.
+        <br><a href="https://www.insureon.com/delivery-services-business-insurance/doordash-drivers" target="_blank" rel="noopener">insureon.com/doordash-drivers</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Cornell ILR / Carow Policy Center</span>
+        Just Cause NYC Gig Workers Provides Human Review of Algorithmic Firings.
+        <br><a href="https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings" target="_blank" rel="noopener">ilr.cornell.edu/carow/just-cause</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Tech Policy Press · January 2026</span>
+        Why Gig Platform Wage Theft is a Governance Crisis.
+        <br><a href="https://www.techpolicy.press/why-gig-platform-wage-theft-is-a-governance-crisis/" target="_blank" rel="noopener">techpolicy.press · governance crisis</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">National Institute for Workers' Rights · 2020</span>
+        The Gig Economy By The Numbers. 20% losing money, 15% on public assistance.
+        <br><a href="https://niwr.org/wp-content/uploads/2020/10/Gig-Economy-By-The-Numbers_The-Institute_2020.pdf" target="_blank" rel="noopener">niwr.org · gig economy numbers</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">FTC · January 16, 2025</span>
+        Proposed settlement order with GM and OnStar for selling connected vehicle data. Coverage: WardsAuto, Jan 23, 2025.
+        <br><a href="https://www.wardsauto.com/news/archive-auto-ftc-proposed-order-gm-collecting-connected-vehicle-data-without-clear-consent-onstar/737737/" target="_blank" rel="noopener">wardsauto.com · FTC/GM proposed order</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">InsureMojo · 2026</span>
+        GM Pays $12.75M Over Driver Data Sold to Insurers.
+        <br><a href="https://www.insuremojo.com/gm-12-75-million-driver-data-insurance-settlement-2026/" target="_blank" rel="noopener">insuremojo.com · GM settlement 2026</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Motley Rice · March 2026</span>
+        GM Selling Driver Data Through OnStar. 8M drivers affected through pipeline.
+        <br><a href="https://www.motleyrice.com/news/gm-driver-data-sharing-insurance-rates" target="_blank" rel="noopener">motleyrice.com · GM driver data</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">ArentFox Schiff · May 2024</span>
+        FTC Makes Statement on Connected Vehicle Data. Chicco v. GM/LexisNexis, 258 events, 7 insurer denials.
+        <br><a href="https://www.afslaw.com/ftc-makes-statement-connected-vehicle-data-major-automaker-faces-class-action-data-sharing" target="_blank" rel="noopener">afslaw.com · FTC connected vehicle data</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Lutzker &amp; Lutzker · April 2025</span>
+        Data Sold to Auto Insurers Without Drivers' Knowledge or Consent. Texas AG investigation; suit vs Arity.
+        <br><a href="https://www.lutzker.com/ip_bit_pieces/data-sold-to-auto-insurers-without-drivers-knowledge-or-consent/" target="_blank" rel="noopener">lutzker.com · data sold to insurers</a>
+      </div>
+      <div class="source-item">
+        <span class="pub">Insurify via Insurance News Net</span>
+        High Car Insurance? Your Car Maker May Be Selling Your Driving Data. Markey FTC referral, 130-page driver file.
+        <br><a href="https://insurancenewsnet.com/oarticle/high-car-insurance-your-car-maker-may-be-selling-your-driving-data-insurify" target="_blank" rel="noopener">insurancenewsnet.com · Insurify</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Compiled May 2026 · Not affiliated with, endorsed by, or sponsored by DoorDash, Inc. or any of its subsidiaries. Visual language used in critical commentary on the gig delivery industry.
+</footer>
+
+<script>
+  // Filter pill scroll-spy and click handling
+  const pills = document.querySelectorAll('.filter-pill');
+  const sections = Array.from(pills).map(p => document.querySelector(p.getAttribute('href')));
+
+  pills.forEach(p => {
+    p.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(p.getAttribute('href'));
+      if (target) {
+        const offset = 130;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        pills.forEach(p => {
+          p.classList.toggle('active', p.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => { if (s) observer.observe(s); });
+
+  // Scroll reveal for stat cards
+  const cards = document.querySelectorAll('.stat-card, .receipt, .evidence-item, .numbered-list .item');
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transitionDelay = (i % 4 * 0.05) + 's';
+    cardObs.observe(c);
+  });
+</script>
+
+</body>
+</html>
